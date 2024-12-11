@@ -6,7 +6,7 @@ This is the central location for exploring, learning about, and managing your VR
 
 ## Available Modules
 
-### 1. [DiscordOSC](#discordosc)
+### 1. [DiscordOSC](DiscordOSC)
 Control your Discord client through OSC! Features include muting, deafening.
 
 ---
