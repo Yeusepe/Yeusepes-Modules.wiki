@@ -7,19 +7,22 @@ This is the central location for exploring, learning about, and managing your VR
 ## Available Modules
 
 ### 1. [DiscordOSC](DiscordOSC)
-Control your Discord client through OSC! Features include muting, deafening.
+Control your Discord client through OSC! Features include muting and deafening.
+
+### 2. [OSCQR](OSCQR)
+Scan QR codes directly from your screen using OSC. Features include real-time QR detection, customizable capture settings, and QR code management. Note: Low-resolution QR codes may not be detected reliably.
 
 ---
 
 ## Quick Start Guide
-1. Open VRCOSC, and go into the downloads tab.
-2. Download the Yeusepe's module repo.
-3. Configure settings (if necessary) and enable them through the VRCOSC interface.
+1. Open VRCOSC and navigate to the downloads tab.
+2. Download Yeusepe's module repository.
+3. Configure settings (if necessary) and enable modules through the VRCOSC interface.
 
 ---
 
 ## Need Help?
-If you encounter any issues or have questions, refer to the documentation for the specific module or reach out to the VRCOSC community.
+If you encounter any issues or have questions, refer to the documentation for the specific module or reach out to the [Discord!](https://discord.gg/aGSjk3Vsb2).
 
 ---
 
