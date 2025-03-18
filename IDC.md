@@ -2,6 +2,7 @@
 
 This guide is intended for developers who wish to understand and extend the Inter-Device Communication (IDC) system integrated in SpotiOSC. It covers the encoding and decoding process, the integration with a custom shader prefab, and examples of how to send and receive messages.
 
+You can find the prefab [here](https://github.com/Yeusepe/Yeusepes-Modules/blob/main/Prefabs/IDCv0.0.1.unitypackage).
 ---
 
 ## Table of Contents
