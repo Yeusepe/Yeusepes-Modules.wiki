@@ -179,7 +179,6 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
 ### Common Issues
 
 1. **Module Not Responding:**
-   - Verify that Spotify is running on your computer.
    - Ensure that the module is enabled in VRCOSC.
    - Check the debug logs for error messages related to token validation or player event subscription.
 
@@ -191,6 +190,7 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
 3. **Authentication Problems:**
    - Ensure you have entered your credentials correctly using the SignIn interface.
    - Check the logs for token refresh errors and consult the troubleshooting section if needed.
+   - If you get stuck in the login process, it may be due to a Chrome-related issue. Open Task Manager, look for any process named "chrome test", and force-stop it. Then retry the SignIn process.
 
 4. **Inter-Device Communication (IDC) Issues:**
    - Ensure that both devices (avatars) are within the correct range and have compatible setups.
