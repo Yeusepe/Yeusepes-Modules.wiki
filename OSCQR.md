@@ -40,8 +40,6 @@ The OSCQR supports the following barcode symbologies:
 - **2D Symbologies**:
   - QR Code
 
-This comprehensive support ensures that OSCQR can handle a wide range of barcode scanning needs. citeturn0search0
-
 ---
 
 ## Installation
