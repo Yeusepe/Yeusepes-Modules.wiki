@@ -184,6 +184,83 @@ The provided shader renders the visual code based on a set of uniform parameters
 
 ---
 
+### XAML Layout and Controls
+
+The Sign In window (`SignInWindow.xaml`) includes a scrollable content area containing a `ScreenUtilitySelector` control. This control has:
+- A button to toggle advanced settings.
+- A wrap panel that shows display previews.
+- A ComboBox for selecting the GPU with a dark-themed dropdown.
+
+**Example XAML Snippet:**
+```xml
+<Window x:Class="YourModuleNameSpace"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:su="clr-namespace:YeusepesModules.Common.ScreenUtilities"
+        Title="Sign In"
+        Height="800"
+        Width="700"
+        Background="#121212">
+    <!-- Make everything scrollable -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Name="MainGrid"
+                    Margin="20, 50, 20, 20"
+                    Orientation="Vertical">
+            <su:ScreenUtilitySelector x:Name="ScreenSelector" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>
+```
+
+### Code-Behind and Event Handling
+
+The `ScreenUtilitySelector` user control (written in XAML and C#) handles:
+- Toggling the advanced settings panel.
+- Refreshing available GPUs and displays.
+- Updating live display previews via a delegate (`LiveCaptureProvider`).
+- Raising events when the GPU or display selection changes.
+
+**Key Methods in the Code-Behind:**
+- **AdvancedSettingsButton_Click:**  
+  Toggles the visibility of the advanced settings panel and refreshes the display and GPU lists.
+- **RefreshLists:**  
+  Updates the GPU ComboBox and display WrapPanel with current options.
+- **SetSelectedDisplay / SetSelectedGPU:**  
+  Updates dependency properties so that external modules can bind to these settings.
+
+### Extensibility for Future Modules
+
+This settings window is built with generic principles:
+- **Modularity:**  
+  The `ScreenUtilitySelector` is self-contained and can be reused in any module requiring display or GPU selection.
+- **Event-Driven Design:**  
+  External code can subscribe to events (e.g., `GPUSelectionChanged` and `DisplaySelectionChanged`) to react to user changes.
+- **Customizable Layout:**  
+  The use of dependency properties allows for easy integration with various module settings frameworks.
+- **Live and Dummy Data:**  
+  With the `LiveCaptureProvider` delegate, you can provide real-time previews or fallback to dummy data if needed.
+
+**Example Code for Refreshing Settings:**
+```csharp
+public void RefreshLists(IEnumerable<string> availableGPUs, IEnumerable<string> availableDisplays)
+{
+    UpdateUI(() =>
+    {
+        GPUComboBox.ItemsSource = availableGPUs;
+        LoadDisplays(availableDisplays.ToList());
+        UpdateDisplayPreviews();
+    });
+}
+```
+
+Integrating these settings into your module involves:
+1. Initializing the settings window during module startup.
+2. Binding module-specific settings (such as default GPU or display) to the dependency properties.
+3. Subscribing to selection-changed events to update your module’s configuration accordingly.
+
+---
+
 ## Examples and Code Snippets
 
 ### Sending a Message (Encoding)
@@ -192,7 +269,6 @@ The provided shader renders the visual code based on a set of uniform parameters
 StringEncoder encoder = new StringEncoder(encodingUtilities, CreateCustomSetting, CreateToggle);
 encoder.RegisterParameters(RegisterIntParameter, RegisterBoolParameter);
 encoder.SendString("Test123", false, (param, value) => {
-    // Example OSC update function.
     OSCClient.Send(param.ToString(), value);
 });
 ```
@@ -209,7 +285,6 @@ Console.WriteLine($"Received Message: {receivedMessage}");
 ### Integrating with the Shader
 ```csharp
 // Example: Updating the shader parameters with encoded data.
-// Assume you have a method UpdateShaderParameter that takes a parameter name and value.
 for (int i = 0; i < 28; i++) {
     string paramName = $"_Val{i}";
     int value = GetEncodedValueForByte(i); // Your method to retrieve the encoded byte.
@@ -225,7 +300,7 @@ for (int i = 0; i < 28; i++) {
   Both the encoder and decoder use `encodingUtilities.LogDebug` to output debug information. Use these logs to trace the encoding/decoding process.
 
 - **Saved Debug Images:**  
-  The `StringDecoder` saves screenshots and processed images (e.g., candidate circles, final distance maps) in a debug folder located in the user's Pictures directory.  
+  The `StringDecoder` saves screenshots and processed images (e.g., candidate circles, final distance maps) in a debug folder located in the user's Pictures directory. (IF AND ONLY IF THE SETTING Debug->Enable Debugging IS ON)
 ![data_hits_debug_20250317_191703983](https://github.com/user-attachments/assets/0ec5ddff-a93b-4464-9682-d4a8aad473e8)
 
 
