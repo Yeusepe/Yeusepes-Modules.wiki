@@ -21,6 +21,7 @@ Welcome to the detailed documentation for the **SpotiOSC** module. This guide ex
 5. [Usage](#usage)
    - [Parameters and Commands](#parameters-and-commands)
    - [Example Commands](#example-commands)
+   - [Chatbox](#chatbox)
 6. [Security Considerations](#security-considerations)
 7. [Troubleshooting](#troubleshooting)
 8. [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
