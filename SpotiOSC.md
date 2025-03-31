@@ -124,7 +124,7 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
 
 | **Parameter Name**                    | **Type** | **Mode**     | **Description**                                                                         |
 |---------------------------------------|----------|--------------|-----------------------------------------------------------------------------------------|
-| `SpotiOSC/Enabled`                    | bool     | Read/Write   | Enables (`true`) or disables (`false`) the SpotiOSC module.                             |
+| `SpotiOSC/Enabled`                    | bool     | Read/Write   | Sends (`true`) if the module is enabled, or (`false`) otherwise.                             |
 | `SpotiOSC/WantJam`                    | bool     | Read/Write   | Indicates your desire to join (`true`) or leave (`false`) a jam session.                |
 | `SpotiOSC/InAJam`                     | bool     | Write        | Indicates whether the user is currently participating in a jam session (`true`/`false`).|
 | `SpotiOSC/IsJamOwner`                 | bool     | Write        | Indicates if the current user is the host (owner) of the jam session (`true`/`false`).  |
