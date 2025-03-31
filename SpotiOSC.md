@@ -121,25 +121,50 @@ SpotiOSC is a module designed to enable control of Spotify playback via OSC (Ope
 
 SpotiOSC provides several OSC parameters to control various aspects of Spotify playback and session management. Below is a comprehensive list:
 
-| **Parameter**                | **Description**                                                         | **Mode**       |
-|------------------------------|-------------------------------------------------------------------------|----------------|
-| `SpotiOSC/Enabled`           | Enable or disable the SpotiOSC module.                                 | Read/Write     |
-| `SpotiOSC/WantJam`           | Signal interest in joining a jam session.                              | Read/Write     |
-| `SpotiOSC/InAJam`            | Indicates whether you are currently in a jam session.                  | Write          |
-| `SpotiOSC/IsJamOwner`        | Indicates if you are the owner of the jam session.                     | Write          |
-| `SpotiOSC/Error`             | Triggers an error event if any issues occur.                           | Write          |
-| `SpotiOSC/Touching`          | Indicates when two compatible devices come into contact (for IDC).     | Read/Write     |
-| `SpotiOSC/Play`              | Triggers playback of the current track.                                | Read/Write     |
-| `SpotiOSC/Pause`             | Pauses playback.                                                       | Read/Write     |
-| `SpotiOSC/NextTrack`         | Skips to the next track.                                               | Read           |
-| `SpotiOSC/PreviousTrack`     | Skips to the previous track.                                           | Read           |
-| `SpotiOSC/ShuffleEnabled`    | Toggles shuffle mode.                                                  | Read/Write     |
-| `SpotiOSC/RepeatMode`        | Sets the repeat mode.                                                  | Write          |
-| `SpotiOSC/Volume`            | Adjusts the playback volume (0–100).                                   | Read/Write     |
-| `SpotiOSC/PlaybackPosition`  | Sets the playback position in milliseconds.                            | Read/Write     |
-| `SpotiOSC/CurrentTrackName`  | Displays the name of the current track.                                | Read           |
-| `SpotiOSC/CurrentTrackArtist`| Displays the artist of the current track.                              | Read           |
-| `SpotiOSC/AvailableDevices`  | Lists available playback devices.                                      | Read           |
+| **Parameter Name**                    | **Type** | **Mode**     | **Description**                                                                         |
+|---------------------------------------|----------|--------------|-----------------------------------------------------------------------------------------|
+| `SpotiOSC/Enabled`                    | bool     | Read/Write   | Enables (`true`) or disables (`false`) the SpotiOSC module.                             |
+| `SpotiOSC/WantJam`                    | bool     | Read/Write   | Indicates your desire to join (`true`) or leave (`false`) a jam session.                |
+| `SpotiOSC/InAJam`                     | bool     | Write        | Indicates whether the user is currently participating in a jam session (`true`/`false`).|
+| `SpotiOSC/IsJamOwner`                 | bool     | Write        | Indicates if the current user is the host (owner) of the jam session (`true`/`false`).  |
+| `SpotiOSC/Error`                      | bool     | Write        | Indicates an error state when triggered (`true`).                                       |
+| `SpotiOSC/Touching`                   | bool     | Read/Write   | Set `true` when two devices come into contact, used for IDC (Inter-Device Communication).|
+| `SpotiOSC/Play`                       | bool     | Read/Write   | Starts Spotify playback when set to `true`.                                             |
+| `SpotiOSC/Pause`                      | bool     | Read/Write   | Pauses Spotify playback when set to `true`.                                             |
+| `SpotiOSC/NextTrack`                  | bool     | Read         | Skips to the next track when set to `true`.                                             |
+| `SpotiOSC/PreviousTrack`              | bool     | Read         | Skips to the previous track when set to `true`.                                         |
+| `SpotiOSC/ShuffleEnabled`             | bool     | Read/Write   | Toggles shuffle mode (`true`=shuffle on, `false`=off).                                  |
+| `SpotiOSC/SmartShuffle`               | bool     | Read/Write   | Enables smart shuffle mode (`true`/`false`).                                            |
+| `SpotiOSC/RepeatMode`                 | int      | Read/Write   | Sets repeat mode (`0`=Off, `1`=Repeat Track, `2`=Repeat Playlist).                      |
+| `SpotiOSC/Timestamp`                  | int      | Read/Write   | Current playback timestamp in milliseconds since UNIX epoch modulo integer range.       |
+| `SpotiOSC/PlaybackPosition`           | int      | Read/Write   | Current playback position within the track, in milliseconds.                            |
+| `SpotiOSC/IsPlaying`                  | bool     | Write        | Playback active state (`true`=playing, `false`=paused/stopped).                         |
+| `SpotiOSC/DeviceIsActive`             | bool     | Read/Write   | Indicates whether the playback device is currently active (`true`/`false`).             |
+| `SpotiOSC/DeviceIsPrivate`            | bool     | Read/Write   | Indicates if device is in a private session (`true`=private).                           |
+| `SpotiOSC/DeviceIsRestricted`         | bool     | Read/Write   | Indicates if playback on the device is restricted (`true`=restricted).                  |
+| `SpotiOSC/DeviceSupportsVolume`       | bool     | Read/Write   | Whether the playback device supports volume control (`true`=supported).                 |
+| `SpotiOSC/DeviceVolumePercent`        | int      | Read/Write   | Playback device volume percentage (`0-100`).                                            |
+| `SpotiOSC/ContextType`                | int      | Write        | Context type (`0`=playlist, `-1`=other).                                                |
+| `SpotiOSC/DiscNumber`                 | int      | Write        | Disc number of the currently playing track.                                             |
+| `SpotiOSC/TrackDurationMs`            | int      | Write        | Duration of the current track in milliseconds.                                          |
+| `SpotiOSC/IsExplicit`                 | bool     | Write        | Indicates if the current track has explicit content (`true`/`false`).                   |
+| `SpotiOSC/IsLocal`                    | bool     | Write        | Indicates if the current track is local (`true`) or streamed (`false`).                 |
+| `SpotiOSC/SongPopularity`             | int      | Write        | Popularity rating of the song (`0-100`), where `100` is most popular.                   |
+| `SpotiOSC/TrackNumber`                | int      | Write        | Track number on the album.                                                              |
+| `SpotiOSC/AlbumTotalTracks`           | int      | Write        | Total number of tracks in the current album.                                            |
+| `SpotiOSC/AlbumType`                  | int      | Write        | Type of album (`0`=Single, `1`=Album, `2`=Other).                                       |
+| `SpotiOSC/DisallowPausing`            | bool     | Write        | Indicates if pausing playback is disallowed (`true`=cannot pause).                      |
+| `SpotiOSC/DisallowResuming`           | bool     | Write        | Indicates if resuming playback is disallowed (`true`=cannot resume).                    |
+| `SpotiOSC/DisallowSkippingPrev`       | bool     | Write        | Indicates if skipping to previous track is disallowed (`true`).                         |
+| `SpotiOSC/JamParticipantCount`        | int      | Write        | Current number of participants in a jam session.                                        |
+| `SpotiOSC/SessionMaxMemberCount`      | int      | Write        | Maximum allowed members in a jam session.                                               |
+| `SpotiOSC/SessionIsOwner`             | bool     | Write        | Indicates if the user is the jam session owner (`true`).                                |
+| `SpotiOSC/SessionIsListening`         | bool     | Write        | Indicates if the user is currently listening in the jam session (`true`).               |
+| `SpotiOSC/SessionIsControlling`       | bool     | Write        | Indicates if the user has playback control in the jam session (`true`).                 |
+| `SpotiOSC/QueueOnlyMode`              | bool     | Write        | Indicates if the jam session is queue-only (`true`).                                    |
+| `SpotiOSC/HostIsGroup`                | bool     | Write        | Indicates if the host device for the session is a group device (`true`).                |
+
+---
 
 ### Example Commands
 
@@ -160,7 +185,75 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
   - The module will handle session requests and update `SpotiOSC/InAJam` accordingly.
 
 ---
+## Chatbox
+Here’s the full breakdown from all the **Variables**, **Events**, and **States** provided:
 
+### Variables
+
+| Variable Name             | Description                                      |
+|--------------------------|--------------------------------------------------|
+| TrackName                | Name of the currently playing track              |
+| TrackArtist              | Primary artist of the track                      |
+| TrackDurationMs          | Duration of the track in milliseconds            |
+| DiscNumber               | Disc number of the track                         |
+| IsExplicit               | Whether the track is explicit                    |
+| Popularity               | Popularity of the track (0–100)                  |
+| TrackNumber              | Track number on the album                        |
+| TrackUri                 | Spotify URI of the track                         |
+| CurrentlyPlayingType     | Type of item being played (track, ad, etc.)      |
+| AlbumName                | Name of the album                                |
+| AlbumArtworkUrl          | URL of the album artwork                         |
+| AlbumType                | Album type (single, album, etc.)                 |
+| AlbumReleaseDate         | Release date of the album                        |
+| AlbumTotalTracks         | Total number of tracks on the album              |
+| ShuffleState             | Whether shuffle is enabled                       |
+| SmartShuffle             | Whether smart shuffle is enabled                 |
+| RepeatState              | Current repeat mode                              |
+| Timestamp                | Playback timestamp                               |
+| ProgressMs               | Progress in milliseconds                         |
+| Artists                  | Comma-separated list of all artists              |
+| DeviceId                 | ID of the device playing music                   |
+| DeviceName               | Name of the active device                        |
+| IsActiveDevice           | Whether the device is active                     |
+| VolumePercent            | Volume percentage of the active device           |
+| ContextExternalUrl       | Spotify URL of the current context               |
+| ContextHref              | Spotify API href of the current context          |
+| ContextType              | Type of context (e.g., playlist)                 |
+| ContextUri               | URI of the current context                       |
+| InAJam                   | Whether the user is in a Jam                     |
+
+### Events
+
+| Event Name         | Description                            |
+|--------------------|----------------------------------------|
+| PlayEvent          | Fired when playback starts             |
+| PauseEvent         | Fired when playback is paused          |
+| TrackChangedEvent  | Fired when the track changes           |
+| VolumeEvent        | Fired when the volume changes          |
+| RepeatEvent        | Fired when repeat mode is changed      |
+| ShuffleEvent       | Fired when shuffle is toggled          |
+| JamEvent           | Fired when Jam status is updated       |
+
+
+### States
+
+| State Name                    | Description                                   |
+|------------------------------|-----------------------------------------------|
+| Playing_Jam_Explicit_Shuffle | In a Jam, playing explicit track with shuffle |
+| Playing_Jam_Explicit_NoShuffle | In a Jam, explicit track, no shuffle         |
+| Playing_Jam_Clean_Shuffle    | In a Jam, clean track with shuffle            |
+| Playing_Jam_Clean_NoShuffle  | In a Jam, clean track, no shuffle             |
+| Paused_Jam                   | In a Jam, music is paused                     |
+| Playing_Explicit_Shuffle     | Not in a Jam, explicit track with shuffle     |
+| Playing_Explicit_NoShuffle   | Not in a Jam, explicit track, no shuffle      |
+| Playing_Clean_Shuffle        | Not in a Jam, clean track with shuffle        |
+| Playing_Clean_NoShuffle      | Not in a Jam, clean track, no shuffle         |
+| Paused_Normal                | Not in a Jam, music is paused                 |
+
+---
+
+Let me know if you'd like a markdown table version of this or want to extract it into a CSV or something else!
+---
 ## Security Considerations
 
 - **Token Handling:**  
