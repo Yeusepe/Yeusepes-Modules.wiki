@@ -130,7 +130,7 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
 | `SpotiOSC/IsJamOwner`                 | bool     | Write        | Indicates if the current user is the host (owner) of the jam session (`true`/`false`).  |
 | `SpotiOSC/Error`                      | bool     | Write        | Indicates an error state when triggered (`true`).                                       |
 | `SpotiOSC/Touching`                   | bool     | Read/Write   | Set `true` when two devices come into contact, used for IDC (Inter-Device Communication).|
-| `SpotiOSC/Play`                       | bool     | Read/Write   | Starts Spotify playback when set to `true`.                                             |
+| `SpotiOSC/Play/*`                       | bool     | Read/Write   | Set to true to resume playback, or append /<spotify:uri> to play that URI.                                             |
 | `SpotiOSC/Pause`                      | bool     | Read/Write   | Pauses Spotify playback when set to `true`.                                             |
 | `SpotiOSC/NextTrack`                  | bool     | Read         | Skips to the next track when set to `true`.                                             |
 | `SpotiOSC/PreviousTrack`              | bool     | Read         | Skips to the previous track when set to `true`.                                         |
@@ -165,6 +165,42 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
 | `SpotiOSC/QueueOnlyMode`              | bool     | Write        | Indicates if the jam session is queue-only (`true`).                                    |
 | `SpotiOSC/HostIsGroup`                | bool     | Write        | Indicates if the host device for the session is a group device (`true`).                |
 
+
+### Wildcard Playback
+
+SpotiOSC now supports **wildcard URI playback** using the `SpotiOSC/Play/*` parameter. This allows flexible playback of tracks, albums, artists, playlists, or resuming existing playback. Here's how it works:
+
+#### ✅ Resume Playback
+
+Send `true` to:
+
+```
+/SpotiOSC/Play
+```
+
+No wildcard URI provided ⇒ resumes current Spotify session.
+
+#### ▶️ Play Specific Content
+
+Send `true` to:
+
+```
+/SpotiOSC/Play/spotify:track:5VnDkUNnkCCPjGJpLsPihA
+```
+
+This will directly start playback of that track.
+
+You can use any valid Spotify URI (track, album, artist, playlist, etc):
+
+* `/SpotiOSC/Play/spotify:album:1ATL5GLyefJaxhQzSPVrLX`
+* `/SpotiOSC/Play/spotify:playlist:37i9dQZF1DXcBWIGoYBM5M`
+* `/SpotiOSC/Play/spotify:artist:1uNFoZAHBGtllmzznpCI3s`
+
+To leave the wildcard empty and just resume playback:
+
+```
+/SpotiOSC/Play/* (with empty wildcard) ⇒ resumes
+```
 ---
 
 ### Example Commands
