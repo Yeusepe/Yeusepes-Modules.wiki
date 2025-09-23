@@ -13,8 +13,10 @@ Control your Discord client through OSC! Features include muting and deafening.
 Scan QR codes directly from your screen using OSC. Features include real-time detection of over 10 different symbologies (Included QR Codes), customizable capture settings, and scanned code history management.
 
 ### 3. [SpotiOSC](SpotiOSC)
-Control your Spotify playback via OSC and create/join in  jam sessions. Includes a new Inter-Device Communication (IDC) system for avatar-to-avatar data exchange.
+Control your Spotify playback via OSC and create/join jam sessions. Includes a new Inter-Device Communication (IDC) system for avatar-to-avatar data exchange.
 
+### 4. [ShazamOSC](ShazamOSC)
+Identify songs playing on your desktop audio through OSC. Features include real-time audio recognition, song history management, and live listening mode with bass level monitoring.
 
 ---
 
