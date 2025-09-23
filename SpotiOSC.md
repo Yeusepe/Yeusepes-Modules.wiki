@@ -1,6 +1,6 @@
 # SpotiOSC Module Documentation
 
-Welcome to the detailed documentation for the **SpotiOSC** module. This guide explains everything you need to know—from setup and configuration to usage and troubleshooting. SpotiOSC integrates Spotify control into your OSC environment and now includes an advanced **Inter-Device Communication (IDC) System** for avatar-to-avatar data exchange within VRChat.
+This documentation covers the **SpotiOSC** module. The guide explains setup, configuration, usage, and troubleshooting. SpotiOSC integrates Spotify control into your OSC environment and includes features like **Spotify Jam Sessions**, **Audio Features Analysis**, and an **Inter-Device Communication (IDC) System** for avatar-to-avatar data exchange within VRChat.
 
 ---
 
@@ -9,7 +9,8 @@ Welcome to the detailed documentation for the **SpotiOSC** module. This guide ex
 1. [What is SpotiOSC?](#what-is-spotiosc)
 2. [Features](#features)
    - [OSC Playback Control](#osc-playback-control)
-   - [Jam Session Management](#jam-session-management)
+   - [Spotify Jam Sessions](#spotify-jam-sessions)
+   - [Audio Features Analysis](#audio-features-analysis)
    - [Spotify API Integration](#spotify-api-integration)
    - [Token Management & Security](#token-management--security)
    - [Player Event Subscription](#player-event-subscription)
@@ -21,60 +22,73 @@ Welcome to the detailed documentation for the **SpotiOSC** module. This guide ex
 5. [Usage](#usage)
    - [Parameters and Commands](#parameters-and-commands)
    - [Example Commands](#example-commands)
-   - [Chatbox](#chatbox)
-6. [Security Considerations](#security-considerations)
-7. [Troubleshooting](#troubleshooting)
-8. [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
+   - [Chatbox Integration](#chatbox-integration)
+6. [User Interface](#user-interface)
+7. [Security Considerations](#security-considerations)
+8. [Troubleshooting](#troubleshooting)
+9. [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
 
 ---
 
 ## What is SpotiOSC?
 
-SpotiOSC is a module designed to enable control of Spotify playback via OSC (Open Sound Control). It integrates with Spotify’s Web API to perform actions such as play, pause, skip, adjust volume, and more. In addition, SpotiOSC now incorporates an **Inter-Device Communication (IDC) System** that facilitates direct communication between avatars in VRChat using visual encoding/decoding techniques.
+SpotiOSC is a module designed to enable control of Spotify playback via OSC (Open Sound Control). It integrates with Spotify's Web API to perform actions such as play, pause, skip, adjust volume, and more. SpotiOSC includes features like **Spotify Jam Sessions** for collaborative listening, **Audio Features Analysis** for track information, and an **Inter-Device Communication (IDC) System** that facilitates direct communication between avatars in VRChat using visual encoding/decoding techniques.
 
 ---
 
 ## Features
 
 ### OSC Playback Control
-- **Play/Pause:** Toggle Spotify playback.
+- **Play/Pause:** Toggle Spotify playback with wildcard URI support.
 - **NextTrack/PreviousTrack:** Skip forward or backward through tracks.
 - **ShuffleEnabled:** Enable or disable shuffle mode.
-- **RepeatMode:** Set the desired repeat mode.
+- **SmartShuffle:** Enable or disable smart shuffle mode.
+- **RepeatMode:** Set the desired repeat mode (Off, Track, Context).
 - **Volume:** Adjust the playback volume (0–100).
 - **PlaybackPosition:** Set or update the playback position (in milliseconds).
 - **CurrentTrackName & CurrentTrackArtist:** Retrieve and display details of the currently playing track.
 - **AvailableDevices:** List available playback devices for Spotify.
 
-### Jam Session Management
-- **WantJam:** Signal your intention to join a jam session.
-- **InAJam:** Indicates whether you are currently in a jam session.
-- **IsJamOwner:** Shows if you are the owner of the current jam session.
-- **Session Handling:** Uses encoding/decoding utilities to manage session IDs and join tokens for a collaborative experience.
+### Spotify Jam Sessions
+- **Jam Creation:** Create collaborative listening sessions with other Spotify users.
+- **Jam Joining:** Join existing jam sessions using shareable URLs or IDC communication.
+- **Session Management:** Control over jam session settings including member limits and permissions.
+- **Updates:** Updates of jam participant information and session status.
+- **Visual Integration:** Jam status displayed in the runtime UI with participant avatars.
+
+### Audio Features Analysis
+- **Track Analysis:** Access audio features including danceability, energy, valence, and more.
+- **Processing:** Audio features are fetched when enabled.
+- **Musical Information:** Key, mode, tempo, time signature, and other technical audio properties.
+- **Mood Indicators:** Valence and energy levels for mood-based interactions.
+- **Acoustic Properties:** Instrumentalness, acousticness, speechiness, and liveness analysis.
 
 ### Spotify API Integration
 - **Data Retrieval:** Fetch top artists, playlists, current track details, and available devices through HTTP requests.
 - **Playback Commands:** Execute commands for starting playback, skipping tracks, pausing, and adjusting volume and repeat mode.
+- **Session Management:** Integration with Spotify's Jam Session API for collaborative features.
+- **Authentication:** Token management with refresh capabilities.
 
 ### Token Management & Security
-- **Secure Token Handling:** Uses secure strings to manage access and client tokens.
-- **Automatic Validation:** Validates and refreshes tokens as needed.
-- **Authentication:** Provides a custom SignIn interface for user authentication.
-- **Privacy Guarantee:**  
+- **Token Handling:** Uses secure strings to manage access and client tokens.
+- **Validation:** Validates and refreshes tokens as needed.
+- **Authentication:** Provides a SignIn interface for user authentication with PKCE OAuth2 flow.
+- **Privacy:**  
   **Security Note:** Your username and password are never saved. All sensitive credentials are used solely for token generation and validation, ensuring your data remains secure.
 
 ### Player Event Subscription
-- **Real-Time Updates:** Subscribes to player events to update playback status and track details.
-- **Event Deduplication:** Implements deduplication mechanisms to prevent processing duplicate events.
+- **Updates:** Subscribes to player events to update playback status and track details.
+- **Event Deduplication:** Deduplication mechanisms to prevent processing duplicate events.
+- **State Management:** State tracking for playback, device, and session information.
 
 ### Inter-Device Communication (IDC) System
 - **Overview:**  
-  The IDC system is a new feature released alongside SpotiOSC. It enables direct communication between avatars in VRChat, allowing data (such as session IDs or messages) to be sent and received via visual signals encoded into OSC parameters.
+  The IDC system enables direct communication between avatars in VRChat, allowing data (such as jam session URLs) to be sent and received via visual signals encoded into OSC parameters.
 - **Components:**  
-  - **StringEncoder:** Encodes text data (e.g., session IDs) into a series of OSC signals using a custom bitwise protocol with timed delays.
-  - **StringDecoder:** Captures screen data to decode visual signals back into text. It supports debugging through saved images and detailed logging.
+  - **StringEncoder:** Encodes text data (e.g., jam session URLs) into a series of OSC signals using a bitwise protocol with timed delays.
+  - **StringDecoder:** Captures screen data to decode visual signals back into text. It supports debugging through saved images and logging.
 - **Usage:**  
-  SpotiOSC leverages the IDC system for secure and efficient session handling and avatar-to-avatar communication, enhancing collaborative interactions in VRChat.
+  SpotiOSC leverages the IDC system for jam session sharing and avatar-to-avatar communication, enhancing collaborative interactions in VRChat.
 
 ---
 
@@ -99,20 +113,22 @@ SpotiOSC is a module designed to enable control of Spotify playback via OSC (Ope
 ## Configuration
 
 ### Default Configuration
-- **Out-of-the-Box Operation:**  
-  SpotiOSC is designed to work without manual intervention. Once enabled, it automatically fetches and validates tokens, subscribes to player events, and initializes the necessary OSC parameters.
+- **Operation:**  
+  SpotiOSC is designed to work without manual intervention. Once enabled, it fetches and validates tokens, subscribes to player events, and initializes the necessary OSC parameters.
 - **Auto-Detection:**  
-  The module auto-detects the VRChat window for screen capture and manages session data with minimal user input.
+  The module detects the VRChat window for screen capture and manages session data with minimal user input.
 
 ### Advanced Configuration (Optional)
 - **Authentication Settings:**
   - Open the **Account Settings** panel in VRCOSC.
-  - Use the custom **SignIn** button to log in with your Spotify account. This step generates the necessary tokens.
+  - Use the custom **SignIn** button to log in with your Spotify account. This step generates the necessary tokens using a browser-based authentication flow.
 - **Token Management:**
-  - If tokens are missing or invalid, SpotiOSC will attempt to refresh them automatically.
+  - If tokens are missing or invalid, SpotiOSC will attempt to refresh them.
   - You can review token logs and validation messages in the debug console.
+- **Audio Features:**
+  - Enable `SpotiOSC/GetTrackFeatures` to fetch audio analysis for tracks.
 - **Custom Parameter Adjustments:**
-  - Advanced users can modify OSC parameters for specific use cases such as adjusting playback position or volume granularity.
+  - Users can modify OSC parameters for specific use cases such as adjusting playback position or volume granularity.
 
 ---
 
@@ -120,23 +136,23 @@ SpotiOSC is a module designed to enable control of Spotify playback via OSC (Ope
 
 ### Parameters and Commands
 
-SpotiOSC provides several OSC parameters to control various aspects of Spotify playback and session management. Below is a comprehensive list:
+SpotiOSC provides comprehensive OSC parameters to control various aspects of Spotify playback, jam sessions, and audio analysis:
 
 | **Parameter Name**                    | **Type** | **Mode**     | **Description**                                                                         |
 |---------------------------------------|----------|--------------|-----------------------------------------------------------------------------------------|
-| `SpotiOSC/Enabled`                    | bool     | Read/Write   | Sends (`true`) if the module is enabled, or (`false`) otherwise.                             |
+| `SpotiOSC/Enabled`                    | bool     | Write        | Indicates if the module is enabled (`true`/`false`).                                    |
 | `SpotiOSC/WantJam`                    | bool     | Read/Write   | Indicates your desire to join (`true`) or leave (`false`) a jam session.                |
 | `SpotiOSC/InAJam`                     | bool     | Write        | Indicates whether the user is currently participating in a jam session (`true`/`false`).|
 | `SpotiOSC/IsJamOwner`                 | bool     | Write        | Indicates if the current user is the host (owner) of the jam session (`true`/`false`).  |
 | `SpotiOSC/Error`                      | bool     | Write        | Indicates an error state when triggered (`true`).                                       |
 | `SpotiOSC/Touching`                   | bool     | Read/Write   | Set `true` when two devices come into contact, used for IDC (Inter-Device Communication).|
-| `SpotiOSC/Play/*`                       | bool     | Read/Write   | Set to true to resume playback, or append /<spotify:uri> to play that URI.                                             |
+| `SpotiOSC/Play/*`                     | bool     | Read/Write   | Set to true to resume playback, or append /<spotify:uri> to play that URI.             |
 | `SpotiOSC/Pause`                      | bool     | Read/Write   | Pauses Spotify playback when set to `true`.                                             |
-| `SpotiOSC/NextTrack`                  | bool     | Read         | Skips to the next track when set to `true`.                                             |
-| `SpotiOSC/PreviousTrack`              | bool     | Read         | Skips to the previous track when set to `true`.                                         |
+| `SpotiOSC/NextTrack`                  | bool     | Read/Write   | Skips to the next track when set to `true`.                                             |
+| `SpotiOSC/PreviousTrack`              | bool     | Read/Write   | Skips to the previous track when set to `true`.                                         |
 | `SpotiOSC/ShuffleEnabled`             | bool     | Read/Write   | Toggles shuffle mode (`true`=shuffle on, `false`=off).                                  |
 | `SpotiOSC/SmartShuffle`               | bool     | Read/Write   | Enables smart shuffle mode (`true`/`false`).                                            |
-| `SpotiOSC/RepeatMode`                 | int      | Read/Write   | Sets repeat mode (`0`=Off, `1`=Repeat Track, `2`=Repeat Playlist).                      |
+| `SpotiOSC/RepeatMode`                 | int      | Read/Write   | Sets repeat mode (`0`=Off, `1`=Repeat Track, `2`=Repeat Context).                       |
 | `SpotiOSC/Timestamp`                  | int      | Read/Write   | Current playback timestamp in milliseconds since UNIX epoch modulo integer range.       |
 | `SpotiOSC/PlaybackPosition`           | int      | Read/Write   | Current playback position within the track, in milliseconds.                            |
 | `SpotiOSC/IsPlaying`                  | bool     | Write        | Playback active state (`true`=playing, `false`=paused/stopped).                         |
@@ -144,7 +160,7 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
 | `SpotiOSC/DeviceIsPrivate`            | bool     | Read/Write   | Indicates if device is in a private session (`true`=private).                           |
 | `SpotiOSC/DeviceIsRestricted`         | bool     | Read/Write   | Indicates if playback on the device is restricted (`true`=restricted).                  |
 | `SpotiOSC/DeviceSupportsVolume`       | bool     | Read/Write   | Whether the playback device supports volume control (`true`=supported).                 |
-| `SpotiOSC/DeviceVolumePercent`        | int      | Read/Write   | Playback device volume percentage (`0-100`).                                            |
+| `SpotiOSC/Volume`                     | int      | Read/Write   | Playback device volume percentage (`0-100`).                                            |
 | `SpotiOSC/ContextType`                | int      | Write        | Context type (`0`=playlist, `-1`=other).                                                |
 | `SpotiOSC/DiscNumber`                 | int      | Write        | Disc number of the currently playing track.                                             |
 | `SpotiOSC/TrackDurationMs`            | int      | Write        | Duration of the current track in milliseconds.                                          |
@@ -164,11 +180,25 @@ SpotiOSC provides several OSC parameters to control various aspects of Spotify p
 | `SpotiOSC/SessionIsControlling`       | bool     | Write        | Indicates if the user has playback control in the jam session (`true`).                 |
 | `SpotiOSC/QueueOnlyMode`              | bool     | Write        | Indicates if the jam session is queue-only (`true`).                                    |
 | `SpotiOSC/HostIsGroup`                | bool     | Write        | Indicates if the host device for the session is a group device (`true`).                |
-
+| `SpotiOSC/TrackChangedEvent`          | bool     | Write        | Triggers when a track change event occurs.                                              |
+| `SpotiOSC/PlayUri/*`                  | bool     | Read/Write   | Launches Spotify URI locally through system URI handler. Supports all Spotify URI types.|
+| `SpotiOSC/GetTrackFeatures`           | bool     | Read/Write   | Enable to fetch audio features for the current track.                                   |
+| `SpotiOSC/Danceability`               | float    | Write        | How suitable a track is for dancing (0.0-1.0).                                          |
+| `SpotiOSC/Energy`                     | float    | Write        | Perceptual measure of intensity and activity (0.0-1.0).                                 |
+| `SpotiOSC/Key`                        | int      | Write        | Key the track is in (Pitch Class Notation, 0-11).                                       |
+| `SpotiOSC/Loudness`                   | float    | Write        | Overall loudness in decibels (-60 to 0 dB).                                             |
+| `SpotiOSC/Mode`                       | int      | Write        | Major (1) or minor (0) mode.                                                            |
+| `SpotiOSC/Speechiness`                | float    | Write        | Presence of spoken words (0.0-1.0).                                                     |
+| `SpotiOSC/Acousticness`               | float    | Write        | Confidence measure of acoustic recording (0.0-1.0).                                     |
+| `SpotiOSC/Instrumentalness`           | float    | Write        | Predicts whether track contains vocals (0.0-1.0).                                       |
+| `SpotiOSC/Liveness`                   | float    | Write        | Detects presence of audience in recording (0.0-1.0).                                    |
+| `SpotiOSC/Valence`                    | float    | Write        | Musical positiveness (mood indicator) (0.0-1.0).                                        |
+| `SpotiOSC/Tempo`                      | float    | Write        | Overall estimated tempo in BPM.                                                         |
+| `SpotiOSC/TimeSignature`              | int      | Write        | Estimated time signature (3-7).                                                         |
 
 ### Wildcard Playback
 
-SpotiOSC now supports **wildcard URI playback** using the `SpotiOSC/Play/*` parameter. This allows flexible playback of tracks, albums, artists, playlists, or resuming existing playback. Here's how it works:
+SpotiOSC supports **wildcard URI playback** using the `SpotiOSC/Play/*` parameter. This allows flexible playback of tracks, albums, artists, playlists, or resuming existing playback:
 
 #### ✅ Resume Playback
 
@@ -196,12 +226,13 @@ You can use any valid Spotify URI (track, album, artist, playlist, etc):
 * `/SpotiOSC/Play/spotify:playlist:37i9dQZF1DXcBWIGoYBM5M`
 * `/SpotiOSC/Play/spotify:artist:1uNFoZAHBGtllmzznpCI3s`
 
-To leave the wildcard empty and just resume playback:
+### Local URI Launching
 
-```
-/SpotiOSC/Play/* (with empty wildcard) ⇒ resumes
-```
----
+SpotiOSC also supports **local URI launching** using the `SpotiOSC/PlayUri/*` parameter. This launches Spotify URIs through the system's URI handler, supporting all Spotify URI types:
+
+* `/SpotiOSC/PlayUri/spotify:track:5VnDkUNnkCCPjGJpLsPihA`
+* `/SpotiOSC/PlayUri/spotify:playlist:37i9dQZF1DXcBWIGoYBM5M`
+* `/SpotiOSC/PlayUri/spotify:search:query`
 
 ### Example Commands
 
@@ -217,13 +248,21 @@ To leave the wildcard empty and just resume playback:
 - **To Adjust Volume:**  
   Send a numerical value (0–100) to the `SpotiOSC/Volume` parameter.
 
-- **To Signal Jam Participation:**  
+- **To Create a Jam Session:**  
+  Set `SpotiOSC/WantJam` to `true` to create a new jam session.
+
+- **To Join a Jam Session:**  
   - Set `SpotiOSC/WantJam` to `true` to indicate your interest in joining a jam.
-  - The module will handle session requests and update `SpotiOSC/InAJam` accordingly.
+  - Use IDC communication or shareable URLs to join existing sessions.
+
+- **To Enable Audio Features:**  
+  Set `SpotiOSC/GetTrackFeatures` to `true` to automatically fetch detailed audio analysis.
 
 ---
-## Chatbox
-Here’s the full breakdown from all the **Variables**, **Events**, and **States** provided:
+
+## Chatbox Integration
+
+SpotiOSC provides comprehensive chatbox integration with variables, events, and states:
 
 ### Variables
 
@@ -258,6 +297,18 @@ Here’s the full breakdown from all the **Variables**, **Events**, and **States
 | ContextType              | Type of context (e.g., playlist)                 |
 | ContextUri               | URI of the current context                       |
 | InAJam                   | Whether the user is in a Jam                     |
+| Danceability             | Danceability score (0.0-1.0)                     |
+| Energy                   | Energy level (0.0-1.0)                           |
+| Key                      | Musical key (0-11)                               |
+| Loudness                 | Loudness in dB (-60 to 0)                        |
+| Mode                     | Major (1) or minor (0) mode                      |
+| Speechiness              | Speechiness score (0.0-1.0)                      |
+| Acousticness             | Acousticness score (0.0-1.0)                     |
+| Instrumentalness         | Instrumentalness score (0.0-1.0)                 |
+| Liveness                 | Liveness score (0.0-1.0)                         |
+| Valence                  | Valence (mood) score (0.0-1.0)                   |
+| Tempo                    | Tempo in BPM                                     |
+| TimeSignature            | Time signature (3-7)                             |
 
 ### Events
 
@@ -270,7 +321,6 @@ Here’s the full breakdown from all the **Variables**, **Events**, and **States
 | RepeatEvent        | Fired when repeat mode is changed      |
 | ShuffleEvent       | Fired when shuffle is toggled          |
 | JamEvent           | Fired when Jam status is updated       |
-
 
 ### States
 
@@ -289,8 +339,24 @@ Here’s the full breakdown from all the **Variables**, **Events**, and **States
 
 ---
 
-Let me know if you'd like a markdown table version of this or want to extract it into a CSV or something else!
+## User Interface
+
+### Runtime View (NowPlayingRuntimeView)
+- **Modern Design:** Features a sleek interface with rounded corners and dynamic color adaptation.
+- **Album Artwork:** Displays the current track's album artwork with proper scaling and clipping.
+- **Track Information:** Shows track name, artist, and other metadata with custom Spotify fonts.
+- **Jam Integration:** Visual jam session indicator with participant avatars and session owner information.
+- **Color Adaptation:** Background color automatically adapts to the dominant color of the album artwork.
+- **Responsive Layout:** Optimized for various screen sizes and orientations.
+
+### Settings Window (SignInWindow)
+- **Secure Authentication:** Browser-based sign-in process using Spotify's official OAuth2 flow.
+- **Token Management:** Automatic token refresh and validation with secure storage.
+- **Error Handling:** Comprehensive error reporting and troubleshooting guidance.
+- **Privacy Protection:** No credentials are stored locally; all authentication is handled securely.
+
 ---
+
 ## Security Considerations
 
 - **Token Handling:**  
@@ -301,6 +367,8 @@ Let me know if you'd like a markdown table version of this or want to extract it
   All communications with the Spotify API are conducted over secure HTTP connections.
 - **Logging:**  
   Debug and error logs do not include sensitive credential information, ensuring your privacy is maintained.
+- **Cookie Management:**  
+  Authentication cookies are encrypted and stored securely using Windows Data Protection API.
 
 ---
 
@@ -322,7 +390,17 @@ Let me know if you'd like a markdown table version of this or want to extract it
    - Check the logs for token refresh errors and consult the troubleshooting section if needed.
    - If you get stuck in the login process, it may be due to a Chrome-related issue. Open Task Manager, look for any process named "chrome test", and force-stop it. Then retry the SignIn process.
 
-4. **Inter-Device Communication (IDC) Issues:**
+4. **Jam Session Issues:**
+   - Ensure that both devices (avatars) are within the correct range and have compatible setups.
+   - Check that you have an active Spotify device available for jam sessions.
+   - Verify that your Spotify account has the necessary permissions for collaborative features.
+
+5. **Audio Features Not Loading:**
+   - Ensure `SpotiOSC/GetTrackFeatures` is set to `true`.
+   - Check that you have an active internet connection.
+   - Verify that the current track is available for audio analysis (some tracks may not have features data).
+
+6. **Inter-Device Communication (IDC) Issues:**
    - Ensure that both devices (avatars) are within the correct range and have compatible setups.
    - Use the debug logs provided by the IDC system (StringEncoder/StringDecoder) to diagnose issues with encoding or decoding.
 
@@ -336,10 +414,81 @@ For most users, SpotiOSC works out of the box. Advanced configuration is availab
 ### What credentials are required?
 You only need to sign in with your Spotify account via the provided SignIn interface. No usernames or passwords are stored, as they are solely used for token generation.
 
+### How do I create a jam session?
+Set `SpotiOSC/WantJam` to `true` to create a new jam session. The module will handle session creation and provide you with a shareable URL.
+
+### How do I join someone else's jam session?
+You can join jam sessions through:
+1. Shareable URLs provided by the jam creator
+2. IDC communication when devices are in contact
+3. Manual session ID input (advanced users)
+
+### How do I enable audio features analysis?
+Set `SpotiOSC/GetTrackFeatures` to `true`. The module will fetch audio analysis for tracks as they play.
+
+### What audio features are available?
+SpotiOSC provides audio features including danceability, energy, valence, key, tempo, time signature, and technical and emotional properties.
+
+#### Detailed Audio Features Definitions
+
+**Mood Indicators:**
+- **Valence** (0.0 to 1.0): Measures musical positiveness conveyed by a track
+  - High valence (0.7-1.0): Positive emotions (happiness, joy, cheerfulness)
+  - Medium valence (0.3-0.7): Neutral emotions (contentment, relaxation)
+  - Low valence (0.0-0.3): Negative emotions (sadness, anger, melancholy)
+
+- **Energy** (0.0 to 1.0): Perceptual measure of intensity and activity
+  - High energy (0.7-1.0): Intense, fast, loud, exciting
+  - Medium energy (0.3-0.7): Moderate intensity, balanced
+  - Low energy (0.0-0.3): Calm, subdued, peaceful
+
+**Musical Characteristics:**
+- **Danceability** (0.0 to 1.0): How suitable a track is for dancing based on tempo, rhythm stability, beat strength, and regularity
+- **Acousticness** (0.0 to 1.0): Confidence measure of whether the track is acoustic
+- **Instrumentalness** (0.0 to 1.0): Predicts whether a track contains vocals (values above 0.5 suggest instrumental)
+- **Liveness** (0.0 to 1.0): Detects presence of an audience in the recording
+- **Speechiness** (0.0 to 1.0): Measures presence of spoken words in a track
+
+**Technical Properties:**
+- **Tempo**: Overall estimated tempo in beats per minute (BPM)
+- **Key**: The key the track is in (integer mapping to standard Pitch Class notation)
+- **Mode**: Modality of a track (major or minor)
+- **Time Signature**: Estimated overall time signature
+- **Loudness**: Overall loudness of a track in decibels (dB)
+
+**Mood Combinations:**
+- **Happy/Upbeat**: High valence + High energy
+- **Sad/Melancholic**: Low valence + Low energy
+- **Angry/Aggressive**: Low valence + High energy
+- **Peaceful/Calm**: High valence + Low energy
+
+#### Using Audio Features for Mood Detection
+
+**Primary Mood Indicators:**
+- **Valence** is the most direct mood indicator - it measures the emotional positivity of a track
+- **Energy** indicates intensity and activity level, affecting the emotional impact
+
+**Secondary Mood Influencers:**
+- **Acousticness**: High values suggest intimate, organic, authentic, or nostalgic moods
+- **Danceability**: High values indicate party mood, celebration, or social energy
+- **Tempo**: Fast tempo (140+ BPM) suggests energetic/exciting moods, while slow tempo (<80 BPM) indicates relaxed/contemplative moods
+- **Mode**: Major keys generally convey more positive emotions, minor keys more somber/emotional tones
+
+**Practical Applications:**
+- Use valence and energy values to create mood-based playlists or triggers
+- Combine with tempo and acousticness for more nuanced mood detection
+- Monitor speechiness to filter out talk shows or podcasts from music analysis
+- Use liveness to distinguish between studio recordings and live performances
+
 ### How do I know if the IDC system is working?
-The IDC system logs detailed messages during encoding and decoding. Check the debug logs and saved images (if enabled) to confirm that data is being transmitted and received correctly.
+The IDC system logs messages during encoding and decoding. Check the debug logs and saved images (if enabled) to confirm that data is being transmitted and received correctly.
+
+### Can I use this with any Spotify account?
+Yes, SpotiOSC works with any Spotify Premium or Free account. Some features like collaborative playlists may require Premium accounts.
 
 ### Where can I get additional help?
 If you encounter issues or have suggestions, please join our community on [Discord](https://discord.gg/aGSjk3Vsb2)!
 
 ---
+
+*This documentation covers SpotiOSC version compatible with VRCOSC. For the most up-to-date information and support, visit our community Discord server.*
