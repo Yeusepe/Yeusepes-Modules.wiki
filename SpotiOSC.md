@@ -205,7 +205,7 @@ SpotiOSC supports **wildcard URI playback** using the `SpotiOSC/Play/*` paramete
 Send `true` to:
 
 ```
-/SpotiOSC/Play
+/SpotiOSC/Play/
 ```
 
 No wildcard URI provided ⇒ resumes current Spotify session.
